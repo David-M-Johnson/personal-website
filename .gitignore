@@ -1,0 +1,22 @@
+# Keep local build and private inputs out of Git.
+corpus/
+.david_cite/
+.gcloud/
+.wrangler/
+.env*
+*.sqlite*
+*.db
+*.pem
+*.key
+*.pdf
+*.md
+!README.md
+.next/
+out/
+.published/
+public/*
+!public/resume-terminal.html
+!public/design/
+*.tsbuildinfo
+.DS_Store
+node_modules

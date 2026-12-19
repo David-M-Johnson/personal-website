@@ -1,0 +1,132 @@
+{
+  "assets": {
+    "daytime.png": "481575a7c31827ef079fced9a82aec505017376efa1231f8d721fd2a423895f1",
+    "fonts/ibm-plex-mono-400.ttf": "a7fdc993f9f0387caedba4e42521136fa97e4c0837ae6239bf0413ccf8af00c2",
+    "fonts/ibm-plex-mono-500.ttf": "4fc14a73ca53ba9d32fd759ae1ca1a3133326035d0dd337862b3ee1633cc156e",
+    "fonts/ibm-plex-mono-600.ttf": "754dfc9d50cf7aabfb6b108d2c2f7d20a3f1f2cc6f6c01640c6728091272cec0",
+    "fonts/ibm-plex-mono-700.ttf": "5b2232ff598dd39860f606526399f64be06f0c286a638bad8a83e98c44c41ff6",
+    "fonts/newsreader-400.ttf": "b8f5e0a8bdd6a12c722ca5635d9da87e77ccbb2d0172112e34e00c4e55f2cd5a",
+    "fonts/newsreader-500.ttf": "68c4493c7c6c9aaff48defeeb6408e7ce705efc4c33363de4d9d6f5e07775064",
+    "fonts/newsreader-600.ttf": "04188d5295f4e1100ce91a96b864f15b7af5be976e9fb9cc279af737be804272",
+    "fonts/newsreader-700.ttf": "81d90be46eec4aefac9cf507352f96c4890dbbcb0f7a390091545c1df06f16c6",
+    "fonts/source-sans-3-400.ttf": "b6f2cc8d9905e97b5cd7a294367bb529814385f299fb23057060394cbd6bbffb",
+    "fonts/source-sans-3-500.ttf": "3772689bdef0cd284428994189d89d1fd412591e8906fb5bd0c4692a3314cbe7",
+    "fonts/source-sans-3-600.ttf": "26efb7fbad9540df2595fe867a37e454d22973b9e37816d263fdc5295cb084bb",
+    "fonts/source-sans-3-700.ttf": "e53acf3eb590b2ff183288401da9f3b829703e9716bc88e0da821e3a2ce9c175",
+    "images/Headshot.jpg": "8f4abab9247b725e275f692b4405fd7ffd08d47154b8eec67c61855805f81b96",
+    "images/clocktower.png": "08421ce23f361d4003836d10b4aa3e3a422296d652c8612dcd5270ab0739e798",
+    "images/headshot_2026.jpg": "93e2a1125b6465737bdee20cfe9c5365c1fded22783afe3c56eab65ea50fa46e",
+    "images/now/john-coltrane-a-love-supreme.webp": "08b362992d76c13eaf0f8f34744e505b443419cc7140c37881912d96bd837142",
+    "images/now/malcolm-guite-songs-and-sonnets.webp": "d0ea0dcbe813dfd361b540e251dec3924f4617b52649f1e58967e66d3bd446d3",
+    "images/now/the-hillbilly-thomists-strange-land.webp": "4f209b1ddd6ebea6d18831df1479cc1c50eb7eb5d9b5918b38195f5074543c72",
+    "images/projects/derisking-a-fusion-power-plant-design.webp": "3e45ff2721465705e857e3869d737732a3cbcb4a1455ce5efe163f9b489b957e",
+    "images/projects/frozen-out-condition-in-magnetic-reconnection.png": "472d8061c5ba7823f8e9379691fed34955af7cd0c528d19d2fe11fd7bf46d73f",
+    "images/projects/gas-puff-release-mechanism.jpg": "af60fdbbb3d7f088e952e872a6acd58e18f86c96498299c6da9086aba641eb57",
+    "images/projects/general-dynamics-engineering-management.jpg": "06034b215d7c768716697fc28017b3fe7b99d143f41af1f68dafce8dfbcf2424",
+    "images/projects/hpc-job-status-monitor.png": "1eed9e1d9455c2e4ec7425e836182bb443b37f83b32e16e7c14f118a52c13445",
+    "images/projects/master-stock-return-forecasting.webp": "994a8be9ed48b9516a815dfd3b851bc19e9b5065188f5d23a102a0fc48a1d002",
+    "images/projects/muon-decay-lifetime-measurements.png": "4f352ca51a89efa9888ee13ae9ff7e5f8035b1fc67ecc45d7dc582a9abdd8983",
+    "images/projects/rag-chatbot-evidence-citation-validation.webp": "82257681d654720947592dd089091b1238d74b25b1c606adf6529ceddbd0792f",
+    "images/projects/redwood-charcuterie-board.jpeg": "3b569c5aa3f44e312cd892ecd7c1993b4e6393f73ce8df37059802ad02da6c19",
+    "images/projects/sheared-flow-stabilized-z-pinch.png": "c1be16571379938ba530a0991caa6fa42bf7f76c23674cf9d1e63b40a4631eef",
+    "images/projects/solar-panel-frequency-response.jpg": "0819821909409c65a5ce162f846c8510b6753cb7b8f4fdc51d9aef94bfc78641",
+    "images/writing/against-trademark-dilution-as-a-cause-of-action.png": "7a316a35f8fee644dd949eada17b0ef8e8fffc49d61e4764e93e8ecddc6e4dbd",
+    "images/writing/brownian-motion-and-thermal-diffusion.png": "d1bd571271274bb7b7b70bc03a49e11f47df6eee63689610528ae5fb4c6303c4",
+    "images/writing/cornells-secular-sabbath.webp": "3dd3f2566e878b64df550755c7d584227a98d6fe512dbe12967c1d34684ff4c1",
+    "images/writing/gamma-ray-spectroscopy.png": "596b940f8deed4e94979fa12cd4d34692fa5b6a81f5ac9f08f11dcc26fbe15d5",
+    "images/writing/hey-zeus.webp": "b522e6a87985bcdf9a58aa5033fe5c0165d6e5fe5a11ebc967c375e8409e719b",
+    "images/writing/life-death-and-dirty-dishes.webp": "b33637dd2a5a3970fabba49458bc581c23674e9eadc71239456f48ae300b1cf5",
+    "images/writing/stuck-in-the-middle-with-me.webp": "9395134b7cdc0553f5850c91494e2676ae85b07a7fb3b32338af666ec1a6e425",
+    "images/writing/the-weight-of-story.webp": "9f40faf69a060e3c8adcdc91be849f33f02834878c12a367ae731b33a923c20e",
+    "images/writing/windows-imply-doors.webp": "95c4f0ad5c871905734fda7b4363898fb785dfb6dbeda7d6e87e2dccddba0322",
+    "media/Resume.pdf": "07cd5e8c8d90079d5749772412b7ea726a1abd64a979b14e8b90c6f27c409558",
+    "media/david-mcqueston-cv.pdf": "b82a5fd29978cf784d919ac82a93f75d0a5161e7051be7d3de4278014195034e",
+    "media/science/brownian-motion-and-thermal-diffusion/paper.pdf": "a5ed6e24d4b684473052a6a76d3f2d33f23604c1b6664525ff33aaa123b69d05",
+    "media/science/derisking-a-fusion-power-plant-design/poster.pdf": "423377ba3fa63e5f9dbff746c641f7e41cd3c78369499c368e5d00b3f20eca76",
+    "media/science/gamma-ray-spectroscopy/paper.pdf": "b944079c8a69daf9d4c171137ef64e5609b559897770c9bfff9a5da036737e08",
+    "media/science/master-stock-return-forecasting/report.pdf": "72641e6ebc1e48d69d1bc2609166fd6f5bc1e809ce1ae0cd8ebdda1e92e9c2a9",
+    "nighttime.png": "b2717d2001d2414eaec690ab4e020438ead0ada1820cddec2141ba674ef58708",
+    "science/pdfs/experimental-measurement-of-the-muon-lifetime.pdf": "e2437befb32e7427ce27fb6ada8290bc7c144154d1c5cd5e609322fe98f73a7c",
+    "science/pdfs/gamma-ray-energy-deposition-in-nai-tl.pdf": "b944079c8a69daf9d4c171137ef64e5609b559897770c9bfff9a5da036737e08",
+    "science/pdfs/measuring-the-boltzmann-constant.pdf": "95864b72b9ab6e3434cf8589e28ac04ee2580f53154818e19c7e85c3633e3233",
+    "writing/pdfs/an-economic-philosophical-and-practical-analysis-of-trademark-dilution.pdf": "15cbab83ada4d1b805fc606cbe2a2874b080ffc33c0a6dbd0d3a02a42a8ff78d",
+    "writing/pdfs/hey-zeus-claritas-spring-2024.pdf": "7890974bd3b378deb2b8ce5e0beaccc2f561adee55c15778e7f626712e70f4d9",
+    "writing/pdfs/life-death-and-dirty-dishes-claritas-fall-2022.pdf": "26fea8b952e9f5390564de9fb8b1e025a3dc12a69a5c7940f54076a0f4a88bf0",
+    "writing/pdfs/stuck-in-the-middle-with-me-claritas-fall-2024.pdf": "0c3f37cab3ca4781518a4a62e03b48afec9c5319df85454a2e8942c8b15a3670",
+    "writing/pdfs/stuck-in-the-middle-with-me.pdf": "e033d8ffad58ac7aebdf0d9be415379696ac3b786367d2c91415f0e49066e13c",
+    "writing/pdfs/the-weight-of-story.pdf": "03493f75d11a1e01b8e56d515305caf77fd95a0343cbad6b9191e9ba147e1f83",
+    "writing/pdfs/windows-imply-doors-claritas-spring-2023.pdf": "2e0a233f91a816a0b78aaadd65acb02a23643fafb80d205cedb498050ecded2c"
+  },
+  "articles": [
+    {
+      "writingSlug": "secular_sabbath",
+      "title": "Cornell’s Secular Sabbath",
+      "publishedAt": "2023-01-01T00:00:00.000Z",
+      "sectionLabel": "Feature",
+      "sha256": "1114fd98bfdc3a79be63c61dea12d3f6a26fa88f4264df5e05e6b4f067d72123"
+    },
+    {
+      "writingSlug": "stages_poem",
+      "title": "Stages",
+      "publishedAt": "2023-01-01T00:00:00.000Z",
+      "sectionLabel": "Feature",
+      "sha256": "e5292fed07da069bbc8be6979933035d920f1001f7bf36775dc8924ca33200ef"
+    },
+    {
+      "writingSlug": "windows_imply_doors",
+      "title": "Windows Imply Doors",
+      "publishedAt": "2023-01-01T00:00:00.000Z",
+      "sectionLabel": "Feature",
+      "sha256": "b68a64accaf857d9e7beb53b054a3dd645bd6a2b3a8483c2816515933a10da3b"
+    },
+    {
+      "writingSlug": "against_trademark_dilution_as_a_cause_of_action",
+      "title": "An Economic, Philosophical, and Practical Analysis of Dilution in Trademark Policy",
+      "publishedAt": null,
+      "sectionLabel": "Feature",
+      "sha256": "5078d2ad924b3b545c3be69494193213d49d42675fe3d60dbff1b89a2d848526"
+    },
+    {
+      "writingSlug": "hey_zeus",
+      "title": "Hey Zeus!",
+      "publishedAt": null,
+      "sectionLabel": "Feature",
+      "sha256": "316d0a0df0756680cd5c635e1405c5492f0bfff6f585008c7f79e65846ca3fb7"
+    },
+    {
+      "writingSlug": "life_death_and_dirty_dishes",
+      "title": "Life, Death, and Dirty Dishes",
+      "publishedAt": null,
+      "sectionLabel": "Feature",
+      "sha256": "3b08e2f2c2f09f87aee645c0951445a93afb40555623a7b0ddb76f2110fe0fd6"
+    },
+    {
+      "writingSlug": "fairy_tales_and_renewal",
+      "title": "Our Hands Are Not Our Own",
+      "publishedAt": null,
+      "sectionLabel": "Feature",
+      "sha256": "771df880feff28e74a2a19b8682bfcc3419b12087c02ea51c974826a3b301906"
+    },
+    {
+      "writingSlug": "poetry",
+      "title": "Selected Poems",
+      "publishedAt": null,
+      "sectionLabel": "Feature",
+      "sha256": "5a2ac899b7663e69426013985d45264d77f9fa9cf73883930236675778ee3adc"
+    },
+    {
+      "writingSlug": "stuck_in_the_middle_with_me",
+      "title": "Stuck in the Middle with Me",
+      "publishedAt": null,
+      "sectionLabel": "Feature",
+      "sha256": "d49ad847da6bf357fd868f6a7cfbb97460b48404103f6679ca23f1b6e7bae597"
+    },
+    {
+      "writingSlug": "the_weight_of_story",
+      "title": "The Weight of Story",
+      "publishedAt": null,
+      "sectionLabel": "Feature",
+      "sha256": "4503c7b72907223bc12fb179805bbaaac3ca843d88c210a6915c71cc94c52eb0"
+    }
+  ]
+}

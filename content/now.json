@@ -1,0 +1,82 @@
+{
+  "title": "Now",
+  "updated": "2026-09-01",
+  "reading": [
+    {
+      "id": "shakespeare-s-sonnets-1",
+      "title": "Shakespeare’s Sonnets",
+      "context": "William Shakespeare",
+      "note": "I’ve recently been getting into poetry and feel obligated to read through his sonnets. My favorite is Sonnet 73."
+    },
+    {
+      "id": "confessions-2",
+      "title": "Confessions",
+      "context": "Augustine of Hippo",
+      "note": "I’m rereading it more slowly to try to digest it more than I did the first time."
+    },
+    {
+      "id": "madame-bovary-3",
+      "title": "Madame Bovary",
+      "context": "Gustave Flaubert",
+      "note": "I’m reading the Lydia Davis translation and really enjoying it."
+    },
+    {
+      "id": "james-4",
+      "title": "James",
+      "context": "Percival Everett",
+      "note": "I just finished it. It is exceptionally well written, memorable, and thought-provoking."
+    },
+    {
+      "id": "the-rime-of-the-ancient-mariner-5",
+      "title": "The Rime of the Ancient Mariner",
+      "context": "Samuel Taylor Coleridge",
+      "note": "This is an exceedingly beautiful poem. This stanza, for example:\n“The fair breeze blew, the white foam flew,\nThe furrow followed free;\nWe were the first that ever burst\nInto that silent sea.”"
+    }
+  ],
+  "listening": [
+    {
+      "id": "strange-land-1",
+      "title": "Strange Land",
+      "context": "The Hillbilly Thomists",
+      "link": "https://www.hillbillythomists.com/music",
+      "image": "/images/now/the-hillbilly-thomists-strange-land.webp"
+    },
+    {
+      "id": "songs-sonnets-2",
+      "title": "Songs & Sonnets",
+      "context": "Malcolm Guite",
+      "link": "https://signpostmusic.com/malcolm-guite/",
+      "image": "/images/now/malcolm-guite-songs-and-sonnets.webp"
+    },
+    {
+      "id": "a-love-supreme-3",
+      "title": "A Love Supreme",
+      "context": "John Coltrane",
+      "link": "https://www.impulserecords.com/releases-archive/love-supreme/",
+      "image": "/images/now/john-coltrane-a-love-supreme.webp"
+    }
+  ],
+  "workingOn": [
+    {
+      "id": "coding-fundamentals-1",
+      "title": "Coding fundamentals",
+      "context": "DSA, ML, and other applications",
+      "note": "Returning, after about 6 months, to writing code \"by hand\" so I don't lose the skill."
+    },
+    {
+      "id": "meng-in-operations-research-2",
+      "title": "MEng in Operations Research",
+      "context": "Cornell Tech",
+      "note": "Working toward my MEng in neural networks, ML, and optimization."
+    },
+    {
+      "id": "poetry-memorization-3",
+      "title": "Poetry memorization",
+      "context": "personal practice",
+      "note": "I'm memorizing poetry for the first time since my dad made me in elementary school :) It is a great walking activity!"
+    }
+  ],
+  "recently": [],
+  "openTo": [],
+  "archive": []
+}
