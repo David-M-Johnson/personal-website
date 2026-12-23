@@ -393,20 +393,21 @@ function ProjectCard({
       type="button"
       onClick={() => onOpen(project)}
       aria-label={`Open project: ${project.title}`}
-      className="group block w-full break-inside-avoid rounded-[2rem] text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
+      className="group block w-full break-inside-avoid rounded-[2rem] text-center transition duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
     >
-      <div className="relative overflow-hidden rounded-[2rem]">
+      <div className="overflow-hidden rounded-[2rem]">
         <TileArt project={project} palette={palette} variant="grid" />
-        {/* Keep previews out of the measured card height so the grid stays packed. */}
-        {project.skills.length > 0 && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/35 to-transparent px-4 pb-4 pt-8 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none">
-            <SkillChips skills={project.skills.slice(0, project.previewSkillCount)} className="justify-center" />
-          </div>
-        )}
       </div>
 
       <div className="mt-3 rounded-[1.35rem] border border-border/75 bg-[color:color-mix(in_srgb,var(--surface)_92%,white_8%)] px-4 py-4 shadow-[0_16px_36px_rgba(31,43,36,0.1)] backdrop-blur-md">
         <h2 className="text-[1.15rem] font-semibold leading-tight text-text md:text-[1.3rem]">{project.title}</h2>
+        {project.skills.length > 0 && (
+          <div data-skills-preview className="grid transition-[grid-template-rows,opacity] duration-300 ease-out [grid-template-rows:0fr] opacity-0 group-hover:[grid-template-rows:1fr] group-hover:opacity-100 group-focus-visible:[grid-template-rows:1fr] group-focus-visible:opacity-100">
+            <div className="overflow-hidden">
+              <SkillChips skills={project.skills.slice(0, project.previewSkillCount)} className="mt-3 justify-center" />
+            </div>
+          </div>
+        )}
       </div>
     </button>
   );
@@ -538,16 +539,46 @@ export function ProjectsGallery({ items = projects }: ProjectGalleryProps) {
 
     const tiles = Array.from(gallery.children) as HTMLElement[];
     const cards = tiles.map((tile) => tile.firstElementChild as HTMLElement);
+    const previews = cards.map((card) => card.querySelector("[data-skills-preview]"));
+    gallery.style.gridAutoRows = "1px";
+    gallery.style.rowGap = "0px";
+
+    let lastWidth = 0;
     const packCards = () => {
-      cards.forEach((card, index) => {
+      // Release explicit tracks so auto-fit can drop columns on narrower screens.
+      const width = gallery.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        tiles.forEach((tile) => {
+          tile.style.gridColumnStart = "";
+          tile.style.gridRow = "";
+        });
+      }
+      const columns = getComputedStyle(gallery).gridTemplateColumns.split(" ").length;
+      // Choose columns using collapsed heights. Only the vertical offsets
+      // within a column should respond to the animated skills preview.
+      const collapsed = Array<number>(columns).fill(0);
+      const expanded = Array<number>(columns).fill(0);
+      const positions = cards.map((card, index) => {
         const height = card.getBoundingClientRect().height;
-        tiles[index].style.gridRowEnd = `span ${Math.ceil(height + 24)}`;
+        const preview = previews[index]?.getBoundingClientRect().height ?? 0;
+        const column = collapsed.indexOf(Math.min(...collapsed));
+        const row = expanded[column] + 1;
+        const span = Math.ceil(height + 24);
+        collapsed[column] += Math.ceil(height - preview + 24);
+        expanded[column] += span;
+        return { column, row, span };
       });
-      gallery.style.gridAutoRows = "1px";
-      gallery.style.rowGap = "0px";
+
+      positions.forEach(({ column, row, span }, index) => {
+        const tile = tiles[index];
+        tile.style.gridColumnStart = String(column + 1);
+        tile.style.gridRow = `${row} / span ${span}`;
+      });
     };
 
     const observer = new ResizeObserver(packCards);
+    observer.observe(gallery);
     cards.forEach((card) => observer.observe(card));
     packCards();
     return () => observer.disconnect();
