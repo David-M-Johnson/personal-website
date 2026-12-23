@@ -107,6 +107,7 @@ type AutocompleteResult =
   | { kind: "suggest"; suggestions: string[] };
 
 const EXPERIENCE_ROLE_FILES = [
+  "2026-inertia-enterprises.md",
   "2025-puffin-pulsed-power-laboratory.md",
   "2025-imperial-college-london.md",
   "2024-laboratory-of-plasma-studies.md",
