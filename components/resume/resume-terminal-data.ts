@@ -85,6 +85,13 @@ export const RESUME_WHOAMI_ROWS: readonly ResumeWhoAmIRow[] = [
   { label: "title", value: "MEng Operations Research Student @ Cornell Tech" },
   { label: "email", value: "Use “email me” on the homepage" },
   {
+    label: "github",
+    value: {
+      label: "github.com/David-M-Johnson",
+      href: "https://github.com/David-M-Johnson"
+    }
+  },
+  {
     label: "linkedin",
     value: {
       label: "https://linkedin.com/in/david-mcqueston",
@@ -114,11 +121,19 @@ export const RESUME_SKILL_GROUPS: readonly ResumeSkillGroup[] = [
 
 export const RESUME_EXPERIENCE_ROLES: readonly ResumeExperienceRole[] = [
   {
-    title: "Undergraduate Researcher (paper submitted) — PUFFIN Pulsed Power Laboratory, Cornell University",
-    dates: "Jan 2025 – May 2026",
+    title: "Computational Physics Contractor and former intern — Inertia Enterprises, Livermore, CA",
+    dates: "Jun 2026 – Present",
+    bullets: [
+      "Designed a $1 million experiment to study X-ray absorption in xenon and secured approval for 2027.",
+      "Ran over 100 FLASH simulations to compare experimental designs across three pulsed-power facilities."
+    ]
+  },
+  {
+    title: "Undergraduate Researcher — PUFFIN Pulsed Power Laboratory, Cornell University",
+    dates: "Jan 2025 – Dec 2025",
     bullets: [
       "Modeled magnetic reconnection in plasma using HPC infrastructure and a full magnetohydrodynamics code.",
-      "Analyzed outputs, generated publication-quality figures, and contributed to manuscript editing.",
+      "Contributed simulations to a paper in Physics of Plasmas.",
       "Benchmarked findings against experimental literature to propose future research directions."
     ]
   },
@@ -156,14 +171,15 @@ export const RESUME_EDUCATION: readonly ResumeEducationEntry[] = [
     directory: "Cornell_Tech",
     institution: "Cornell Tech",
     degree: "MEng Operations Research",
-    completion: "In progress"
+    completion: "Expected May 2027",
+    gpa: "4.11"
   },
   {
     directory: "Cornell_University",
     institution: "Cornell University",
     degree: "BS Engineering Physics",
     completion: "May 2026",
-    gpa: "3.82",
+    gpa: "3.85",
     physicsHighlights: [
       "Quantum Mechanics II · Mathematical Physics II · E&M III",
       "Fusion Energy · Statistical Mechanics"
@@ -190,11 +206,23 @@ export const RESUME_LEADERSHIP: readonly ResumeLeadershipRole[] = [
 ] as const;
 
 export const RESUME_CERTIFICATIONS = [
-  "DoD SECRET Clearance",
+  "DoD SECRET Clearance (expired)",
   "Wilderness First Responder (WFR)"
 ] as const;
 
 export const RESUME_PROJECTS: readonly ResumeProject[] = [
+  {
+    file: "citi-bike-rebalancing.md",
+    note: "Compared bike transfers at three stations across 50,000 simulations per policy and period"
+  },
+  {
+    file: "master-stock-return-forecasting.md",
+    note: "Reproduced MASTER on the CSI 300 with mean test RankIC of 0.0681 over three runs"
+  },
+  {
+    file: "portfolio-chatbot.md",
+    note: "Built a search and citation system for this site and tested when it should decline to answer"
+  },
   {
     file: "gas-puff-release-mechanism.md",
     note: "Non-linear ODE plasma model for exploding gas puff dynamics"

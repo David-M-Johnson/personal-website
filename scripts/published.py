@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 import json
 import re
 import sys
@@ -34,9 +34,34 @@ def fetch(path, article=False):
             time.sleep(2 ** attempt)
 
 
+def release_asset(path, tag):
+    """Allow only named public documents from this repository's own releases."""
+    if path not in {"media/Resume.pdf", "media/david-mcqueston-cv.pdf"} or not re.fullmatch(r"[\w.-]+", tag):
+        raise ValueError("Invalid release asset: " + path)
+    url = "https://github.com/David-M-Johnson/personal-website/releases/download/"
+    req = Request(url + tag + "/" + Path(path).name, headers={"User-Agent": "PersonalWebsiteBuild/1.0"})
+    with urlopen(req, timeout=45) as response:
+        target = urlsplit(response.url)
+        if target.scheme != "https" or target.hostname not in {
+            "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"
+        }:
+            raise ValueError("Unexpected release host")
+        return response.read()
+
+
 def restore_asset(entry):
     path, expected = entry
-    data = fetch(path)
+    tag = manifest.get("release_assets", {}).get(path)
+    try:
+        data = fetch(path)
+    except RuntimeError:
+        if verify or offline or not tag:
+            raise
+        data = b""
+    # Bootstrap only changed public PDFs. The normal export and integrity
+    # checks always inspect the actual files, without a network fallback.
+    if tag and not (verify or offline) and sha256(data).hexdigest() != expected:
+        data = release_asset(path, tag)
     if sha256(data).hexdigest() != expected:
         raise ValueError("Changed public asset: " + path)
     if not verify:
