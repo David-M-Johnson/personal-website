@@ -3,7 +3,7 @@
 import { MouseEvent, useEffect } from "react";
 
 const TABS = [
-  { key: "home", label: "Home" },
+  { key: "home", label: "Index" },
   { key: "essays", label: "Essays" },
   { key: "science", label: "Science" },
   { key: "narrative", label: "Narrative" }
