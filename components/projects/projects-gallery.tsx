@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeLink } from "../home-link";
 import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
@@ -453,26 +454,24 @@ function ProjectModal({
         className="max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl overflow-y-auto rounded-[1.5rem] border border-border/75 bg-[color:color-mix(in_srgb,var(--surface)_94%,white_6%)] shadow-[0_32px_90px_rgba(14,21,17,0.26)] sm:max-h-[calc(100dvh-3rem)] sm:rounded-[2rem]"
         onClick={(event) => event.stopPropagation()}
       >
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border/75 bg-surface px-4 py-2 sm:px-6">
+          <HomeLink inProject />
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-11 rounded-full border border-border px-4 text-sm font-semibold uppercase tracking-[0.12em] text-accent-ink transition hover:border-accent hover:text-text focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Close
+          </button>
+        </div>
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] lg:divide-x lg:divide-border/70">
           <TileArt project={project} palette={palette} />
 
           <div className="p-4 sm:p-6 md:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="field-note-label">{groupTitle}</p>
-                <h2 id={`project-title-${project.slug}`} className="mt-2 text-2xl font-semibold leading-tight text-text sm:mt-3 sm:text-3xl md:text-4xl">
-                  {project.title}
-                </h2>
-              </div>
-
-              <button
-                type="button"
-                onClick={onClose}
-                className="min-h-11 rounded-full border border-border/75 px-3 py-2 text-sm font-semibold uppercase tracking-[0.12em] text-accent-ink transition hover:border-accent/60 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:px-4 sm:text-[1.125rem] sm:tracking-[0.16em]"
-              >
-                Close
-              </button>
-            </div>
+            <p className="field-note-label">{groupTitle}</p>
+            <h2 id={`project-title-${project.slug}`} className="mt-2 text-2xl font-semibold leading-tight text-text sm:mt-3 sm:text-3xl md:text-4xl">
+              {project.title}
+            </h2>
 
             <ProjectMarkdown content={project.summary} className="mt-6 md:text-base" />
 
