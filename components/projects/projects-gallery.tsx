@@ -302,7 +302,7 @@ function TileArt({
 
     if (variant === "modal") {
       return (
-        <div className="flex h-full items-stretch pl-6 pr-3 py-6 md:pl-8 md:pr-4 md:py-8">
+        <div className="flex h-full items-stretch px-4 pt-4 sm:px-6 sm:pt-6 md:px-8 md:pt-8 lg:pr-4 lg:pb-8">
           <div
             className={`flex h-full w-full items-center justify-center rounded-[2rem] px-5 py-5 shadow-[0_22px_54px_rgba(31,49,39,0.1)] md:px-6 md:py-6 ${palette ? "" : tileTone(project)}`}
             style={frameStyle}
@@ -451,7 +451,7 @@ function ProjectModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={`project-title-${project.slug}`}
-        className="max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl overflow-y-auto rounded-[1.5rem] border border-border/75 bg-[color:color-mix(in_srgb,var(--surface)_94%,white_6%)] shadow-[0_32px_90px_rgba(14,21,17,0.26)] sm:max-h-[calc(100dvh-3rem)] sm:rounded-[2rem]"
+        className="max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-[1.5rem] border border-border/75 bg-[color:color-mix(in_srgb,var(--surface)_94%,white_6%)] shadow-[0_32px_90px_rgba(14,21,17,0.26)] sm:max-h-[calc(100dvh-3rem)] sm:rounded-[2rem]"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border/75 bg-surface px-4 py-2 sm:px-6">
@@ -464,16 +464,18 @@ function ProjectModal({
             Close
           </button>
         </div>
-        <div className="grid lg:grid-cols-[1.05fr_0.95fr] lg:divide-x lg:divide-border/70">
-          <TileArt project={project} palette={palette} />
-
-          <div className="p-4 sm:p-6 md:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_1fr]">
+          <div className="px-4 pt-4 sm:px-6 sm:pt-6 md:px-8 md:pt-8 lg:border-l lg:border-border/70">
             <p className="field-note-label">{groupTitle}</p>
             <h2 id={`project-title-${project.slug}`} className="mt-2 text-2xl font-semibold leading-tight text-text sm:mt-3 sm:text-3xl md:text-4xl">
               {project.title}
             </h2>
-
-            <ProjectMarkdown content={project.summary} className="mt-6 md:text-base" />
+          </div>
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-2">
+            <TileArt project={project} palette={palette} />
+          </div>
+          <div className="min-w-0 px-4 pb-4 sm:px-6 sm:pb-6 md:px-8 md:pb-8 lg:border-l lg:border-border/70">
+            <ProjectMarkdown content={project.summary} className="mt-4 sm:mt-6 md:text-base" />
 
             <div className="field-note-rule mt-6" />
 
