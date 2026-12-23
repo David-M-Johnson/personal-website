@@ -36,6 +36,21 @@ body:has([role="dialog"][aria-modal="true"]) .floating-color-mode {
   box-shadow: 0 10px 24px rgba(31, 43, 36, 0.14);
 }
 
+@media (max-width: 767px) {
+  main:has(> a[href="/"]) {
+    padding-top: 0.75rem;
+  }
+
+  main > a[href="/"] {
+    margin-bottom: 1rem;
+  }
+
+  .floating-color-mode {
+    top: 0.75rem;
+    right: 1rem;
+  }
+}
+
 @media (max-width: 639px) {
   .now-mobile-art-width {
     width: min(340px, calc(100vw - 4rem));
