@@ -1,12 +1,14 @@
-# davidmcqueston.com
+# [davidmcqueston.com](https://davidmcqueston.com/)
 
-I wanted a place to keep my [projects](https://davidmcqueston.com/projects) and [writing](https://davidmcqueston.com/writing) together. If you’d rather ask a question than look through all of it, you can [ask the chatbot](https://davidmcqueston.com/chat). If you’d like to ask me directly, you can send me an email or leave a voice memo on the [homepage](https://davidmcqueston.com).
+[Projects](https://davidmcqueston.com/projects) · [Writing](https://davidmcqueston.com/writing) · [Ask the chatbot](https://davidmcqueston.com/chat)
 
-This repository contains the Next.js frontend. I deploy the API for the chatbot and voice memos separately. The [earlier version of the site](https://github.com/David-M-Johnson/site) includes the retrieval and citation code and a short example you can run offline.
+My projects, papers and poems. You can leave me a voice memo on the homepage.
+
+I built the frontend in Next.js and deploy the API separately. The [earlier version](https://github.com/David-M-Johnson/site) includes a citation check you can run offline.
 
 ## Development
 
-Use Node 22 and Python 3.11 or newer. Run these commands from the repository root.
+Use Node.js 22 and Python 3.11 or newer.
 
 ```sh
 npm ci
@@ -14,14 +16,17 @@ python3 scripts/published.py
 NEXT_PUBLIC_API_ORIGIN=https://david-cite-api-gvyzwp77za-uk.a.run.app npm run dev
 ```
 
-I keep the source files for my writing and the chatbot’s private notes out of this repository. The build downloads the published articles, images, fonts and PDFs and checks each one against the SHA-256 digests in [the manifest](content/published.json). Git ignores the directories that hold those files. Keep a working copy of the public export outside this repository. To build from that copy, use `python3 scripts/published.py --from-export /path/to/export`.
+Edit [projects](content/projects.ts) and [updates](content/now.json) in `content/`. The build checks each published article and asset against the [manifest](content/published.json). Keep original documents, chatbot notes, credentials and generated files out of Git.
 
-The [project list](content/projects.ts) and [updates](content/now.json) are in `content/`. Page layouts and components are in `app/` and `components/`. New design assets go in `public/design/`. Keep private documents, original writing, indexes, data exports, API credentials and backend files out of Git. Stage files individually and check the diff before pushing.
+<details>
+<summary>Releases and offline builds</summary>
 
 ## Releases
 
-GitHub Actions runs the résumé terminal tests and builds the site on each pull request. A push to `main` also deploys the static site to Cloudflare Workers and checks the live revision, homepage, projects, writing and chat. If the build can’t retrieve or verify a file, it stops before deployment.
+[GitHub Actions](.github/workflows/site.yml) tests the résumé terminal and builds the site on pull requests. Pushes to `main` deploy to Cloudflare Workers and [check the live site](scripts/live.sh). If a release fails verification, check the mismatch before rolling back to a reviewed version.
 
-To replace a public file, publish the reviewed copy first, then update its digest. For the résumé and CV, attach the two PDFs to a GitHub release under their existing filenames. Update both tags in `release_assets` and both hashes in the same commit. That lets the build get the new PDFs while the site is still serving the old ones. Offline imports and export verification use local files only.
+For the résumé and CV, attach both reviewed PDFs to a GitHub release under their existing filenames. Update both tags in `release_assets` and both SHA-256 digests together. The export check rejects unlisted PDFs.
 
-If the live checks fail, investigate the mismatch. You can roll back to the previous working version in Cloudflare.
+Keep a copy of the public export outside the repo. To use it offline, replace the download step with `python3 scripts/published.py --from-export /path/to/export`. After `npm run build`, run `python3 scripts/published.py --verify`.
+
+</details>
