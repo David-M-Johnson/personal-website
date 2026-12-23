@@ -109,6 +109,24 @@ The prompt separates dependence on factual sources from my writing style, which 
 An evaluation harness records answers, abstentions, retrieval scores, and failure reasons, emailing as needed to fix bugs. I hope you play around, and if you jailbreak it, shoot me an email :)`
   },
   {
+    slug: "mapping-new-york-city",
+    title: "Mapping New York City, 1660–2026",
+    group: "engineering",
+    skills: [],
+    imageSrc: "/design/nyc-atlas.jpg",
+    imageAlt: "The atlas in 1854, showing Lower Manhattan’s streets and piers between the Hudson and East Rivers.",
+    summary: "I built an interactive atlas where you can explore New York City through its history, from a small Dutch settlement to arguably the most famous city in the world.",
+    detailNote: `The idea for this site came when Junho Kim, a postdoc at Cornell Tech, gave a lecture on finding correspondences between maps using computer vision. I figured, given the capabilities of current models (I used GPT 6.3) and the sheer number of historical maps of NYC, that it could be a fun project.
+
+I combined historical maps, some dating back to 1660, with property records, building inventories, and modern geographic data.
+
+Scroll through the timeline to watch the city develop, click on buildings to learn about their history, or explore the original maps and, from 2000 onward, aerial and satellite imagery.
+
+If you notice any inaccuracies, please let me know!
+
+[Explore the interactive atlas ↗](https://nycmap.davidmcqueston.com/)`
+  },
+  {
     slug: "sheared-flow-stabilized-z-pinch",
     title: "Sheared-Flow Stabilized Z-Pinch",
     group: "plasma",

@@ -29,6 +29,7 @@ const PROJECT_ORDER = [
   "master-stock-return-forecasting",
   "rag-chatbot-evidence-citation-validation",
   "redwood-charcuterie-board",
+  "mapping-new-york-city",
   "frozen-out-condition-in-magnetic-reconnection",
   "sheared-flow-stabilized-z-pinch",
   "general-dynamics-engineering-management",
@@ -399,11 +400,13 @@ function ProjectCard({
 
       <div className="mt-3 rounded-[1.35rem] border border-border/75 bg-[color:color-mix(in_srgb,var(--surface)_92%,white_8%)] px-4 py-4 shadow-[0_16px_36px_rgba(31,43,36,0.1)] backdrop-blur-md">
         <h2 className="text-[1.15rem] font-semibold leading-tight text-text md:text-[1.3rem]">{project.title}</h2>
-        <div className="grid transition-[grid-template-rows,opacity] duration-300 ease-out [grid-template-rows:0fr] opacity-0 group-hover:[grid-template-rows:1fr] group-hover:opacity-100 group-focus-visible:[grid-template-rows:1fr] group-focus-visible:opacity-100">
-          <div className="overflow-hidden">
-            <SkillChips skills={project.skills.slice(0, project.previewSkillCount)} className="mt-3 justify-center" />
+        {project.skills.length > 0 && (
+          <div className="grid transition-[grid-template-rows,opacity] duration-300 ease-out [grid-template-rows:0fr] opacity-0 group-hover:[grid-template-rows:1fr] group-hover:opacity-100 group-focus-visible:[grid-template-rows:1fr] group-focus-visible:opacity-100">
+            <div className="overflow-hidden">
+              <SkillChips skills={project.skills.slice(0, project.previewSkillCount)} className="mt-3 justify-center" />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </button>
   );
@@ -475,10 +478,12 @@ function ProjectModal({
 
             <div className="field-note-rule mt-6" />
 
-            <div className="mt-6">
-              <p className="field-note-label">Skills</p>
-              <SkillChips skills={project.skills} className="mt-3" />
-            </div>
+            {project.skills.length > 0 && (
+              <div className="mt-6">
+                <p className="field-note-label">Skills</p>
+                <SkillChips skills={project.skills} className="mt-3" />
+              </div>
+            )}
 
             <div className="mt-6">
               <p className="field-note-label">Project Note</p>
