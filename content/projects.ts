@@ -72,13 +72,13 @@ Related paper: [Indirect-Drive Fusion Target Design for Commercial Fusion Energy
     title: "Testing a Transformer for Stock Return Forecasting",
     group: "machine-learning",
     skills: [
+      "Transformer Architectures",
+      "Model Evaluation",
+      "Financial Time-Series Modeling",
       "PyTorch",
-      "Transformer architectures",
-      "Financial time-series modeling",
-      "Pairwise ranking loss",
-      "Model reproduction and evaluation"
+      "Pairwise Ranking Loss"
     ],
-    previewSkillCount: 1,
+    previewSkillCount: 3,
     imageAlt: "Diagram of MASTER showing how daily stock and market data pass through market-guided feature weighting, temporal attention, and attention across stocks to produce one return score per stock.",
     summary: "For my deep learning final project at Cornell Tech, I reproduced MASTER, a transformer that ranks stocks by expected future returns.",
     detailNote: `The model uses eight trading days of data to learn patterns in each stock’s history and relationships across stocks. I tested three changes on China’s CSI 300 index: limiting each stock’s attention to its highest-scoring peers, adding a loss term that penalizes incorrect rankings, and giving recent observations more weight.
@@ -112,7 +112,7 @@ An evaluation harness records answers, abstentions, retrieval scores, and failur
     slug: "mapping-new-york-city",
     title: "Mapping New York City, 1660–2026",
     group: "engineering",
-    skills: [],
+    skills: ["Geospatial Data Analysis"],
     imageSrc: "/design/nyc-atlas.jpg",
     imageAlt: "The atlas in 1854, showing Lower Manhattan’s streets and piers between the Hudson and East Rivers.",
     summary: "I built an interactive atlas where you can explore New York City through its history, from a small Dutch settlement to arguably the most famous city in the world.",
