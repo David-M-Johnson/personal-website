@@ -27,6 +27,10 @@ html {
   z-index: 40;
 }
 
+body:has([role="dialog"][aria-modal="true"]) .floating-color-mode {
+  visibility: hidden;
+}
+
 .floating-color-mode .color-mode-toggle {
   min-height: 2.75rem;
   box-shadow: 0 10px 24px rgba(31, 43, 36, 0.14);
