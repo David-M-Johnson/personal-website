@@ -1,10 +1,12 @@
 # davidmcqueston.com
 
-Next.js static frontend for [davidmcqueston.com](https://davidmcqueston.com). The chat and voice memo clients call a separately deployed API.
+I wanted a place to keep my [projects](https://davidmcqueston.com/projects) and [writing](https://davidmcqueston.com/writing) together. If you’d rather ask a question than look through all of it, you can [ask the chatbot](https://davidmcqueston.com/chat). If you’d like to ask me directly, you can send me an email or leave a voice memo on the [homepage](https://davidmcqueston.com).
+
+This repository contains the Next.js frontend. I deploy the API for the chatbot and voice memos separately. The [earlier version of the site](https://github.com/David-M-Johnson/site) includes the retrieval and citation code and a short example you can run offline.
 
 ## Development
 
-Use Node 22 and Python 3.11 or newer. From the repository root, run
+Use Node 22 and Python 3.11 or newer. Run these commands from the repository root.
 
 ```sh
 npm ci
@@ -12,10 +14,14 @@ python3 scripts/published.py
 NEXT_PUBLIC_API_ORIGIN=https://david-cite-api-gvyzwp77za-uk.a.run.app npm run dev
 ```
 
-The public build uses rendered article fragments, images, fonts and PDFs from the live site. The manifest in `content/published.json` pins their SHA-256 digests. Files are restored to ignored directories. To work from an existing public static export instead, use `python3 scripts/published.py --from-export /path/to/export`. Keep a known-good export outside the repo for recovery.
+I keep the source files for my writing and the chatbot’s private notes out of this repository. The build downloads the published articles, images, fonts and PDFs and checks each one against the SHA-256 digests in [the manifest](content/published.json). Git ignores the directories that hold those files. Keep a working copy of the public export outside this repository. To build from that copy, use `python3 scripts/published.py --from-export /path/to/export`.
 
-Edit the project list in `content/projects.ts`, updates in `content/now.json`, and page components in `app/` and `components/`. New design assets can go in `public/design/`. Never add private documents, original writing, indexes, data exports, API credentials or backend files. Stage explicit paths and inspect the staged diff before pushing.
+The [project list](content/projects.ts) and [updates](content/now.json) are in `content/`. Page layouts and components are in `app/` and `components/`. New design assets go in `public/design/`. Keep private documents, original writing, indexes, data exports, API credentials and backend files out of Git. Stage files individually and check the diff before pushing.
 
 ## Releases
 
-Pull requests run the terminal tests and static build. Pushes to main additionally publish a Worker version and verify the live revision and four pages. A missing or altered dependency stops the build before upload. To update an external dependency, publish the reviewed public version first, then update its manifest digest. For the résumé and CV, attach the two public PDFs to a GitHub release with their existing filenames. Set the corresponding tags in `release_assets` and update the two hashes in the same change. The build can use that release while the site still serves the previous PDFs. Offline imports and export verification check local files only. A failed post-deployment check needs investigation. Use the previous healthy version in Cloudflare for rollback.
+GitHub Actions runs the résumé terminal tests and builds the site on each pull request. A push to `main` also deploys the static site to Cloudflare Workers and checks the live revision, homepage, projects, writing and chat. If the build can’t retrieve or verify a file, it stops before deployment.
+
+To replace a public file, publish the reviewed copy first, then update its digest. For the résumé and CV, attach the two PDFs to a GitHub release under their existing filenames. Update both tags in `release_assets` and both hashes in the same commit. That lets the build get the new PDFs while the site is still serving the old ones. Offline imports and export verification use local files only.
+
+If the live checks fail, investigate the mismatch. You can roll back to the previous working version in Cloudflare.
