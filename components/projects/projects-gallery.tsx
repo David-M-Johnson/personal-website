@@ -503,6 +503,36 @@ export function ProjectsGallery({ items = projects }: ProjectGalleryProps) {
   const galleryRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const syncProject = () => {
+      const slug = new URLSearchParams(window.location.search).get("project");
+      setActiveProject(items.find(item => item.slug === slug) ?? null);
+    };
+    syncProject();
+    window.addEventListener("popstate", syncProject);
+    return () => window.removeEventListener("popstate", syncProject);
+  }, [items]);
+
+  function openProject(project: ProjectEntry) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("project", project.slug);
+    url.hash = "";
+    window.history.pushState({ openedProject: project.slug }, "", url);
+    setActiveProject(project);
+  }
+
+  function closeProject() {
+    if (activeProject && window.history.state?.openedProject === activeProject.slug) {
+      window.history.back();
+      return;
+    }
+    // Direct links have no gallery entry to go back to.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("project");
+    window.history.replaceState(null, "", url);
+    setActiveProject(null);
+  }
+
+  useEffect(() => {
     const gallery = galleryRef.current;
     if (!gallery) return;
 
@@ -560,14 +590,14 @@ export function ProjectsGallery({ items = projects }: ProjectGalleryProps) {
       >
         {sortedItems.map((project) => (
           <div key={project.slug} className="min-w-0">
-            <ProjectCard project={project} onOpen={setActiveProject} palette={palettes[project.slug]} />
+            <ProjectCard project={project} onOpen={openProject} palette={palettes[project.slug]} />
           </div>
         ))}
       </div>
 
       <ProjectModal
         project={activeProject}
-        onClose={() => setActiveProject(null)}
+        onClose={closeProject}
         palette={activeProject ? palettes[activeProject.slug] : undefined}
       />
     </>
