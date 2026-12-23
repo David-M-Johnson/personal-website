@@ -1,3 +1,4 @@
+import { HomeLink } from "../components/home-link";
 import type { Metadata } from "next";
 import "./globals.css";
 import { ColorModeToggle } from "../components/color-mode-toggle";
@@ -60,7 +61,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ColorModeToggle />
         </div>
         <div id="particleCanvasContentWrapper">
-          <main className="mx-auto w-full max-w-[86rem] px-4 pb-12 pt-8 md:px-8 md:pb-16 md:pt-10">{children}</main>
+          <main className="mx-auto w-full max-w-[86rem] px-4 pb-12 pt-8 md:px-8 md:pb-16 md:pt-10">
+            <HomeLink />
+            {children}
+          </main>
           <img src="/images/clocktower.png" alt="" aria-hidden="true" className="clocktower-overlay" />
         </div>
       </body>
