@@ -83,7 +83,7 @@ export const RESUME_SECTION_TITLES: Record<ResumeSectionId, string> = {
 export const RESUME_WHOAMI_ROWS: readonly ResumeWhoAmIRow[] = [
   { label: "name", value: "David McQueston Johnson" },
   { label: "title", value: "MEng Operations Research Student @ Cornell Tech" },
-  { label: "email", value: "dmj68@cornell.edu" },
+  { label: "email", value: "Use “email me” on the homepage" },
   {
     label: "linkedin",
     value: {

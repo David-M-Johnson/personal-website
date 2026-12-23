@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DAVID_EMAIL_MAILTO } from "../lib/contact";
+import { ContactButton } from "./contact-button";
 
 const api = (process.env.NEXT_PUBLIC_API_ORIGIN || "https://david-cite-api-gvyzwp77za-uk.a.run.app").replace(/\/$/, "");
 const rate = 16000;
@@ -175,7 +175,7 @@ export function VoiceMemo() {
       {phase === "recording" && <div className="mb-5 text-4xl font-semibold tabular-nums">
         <span className="mr-3 inline-block h-3 w-3 rounded-full bg-red-600" />{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
       </div>}
-      {error && <p role="alert" className="my-3">{error} <a className="underline" href={DAVID_EMAIL_MAILTO}>Email David</a></p>}
+      {error && <p role="alert" className="my-3">{error} <ContactButton className="underline" /></p>}
       {phase === "ready" && <button className={action} onClick={record}>Start recording</button>}
       {phase === "recording" && <button className={action} onClick={() => stop.current()}>Stop recording</button>}
       {clip && <form className="space-y-4" onSubmit={e => { e.preventDefault(); void send(); }}>

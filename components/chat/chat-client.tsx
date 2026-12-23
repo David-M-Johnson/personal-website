@@ -7,7 +7,7 @@ import { DaividLabel } from "./daivid-label";
 import { ExamplePrompt } from "./example-prompt";
 import { usePrefersReducedMotion } from "../../hooks/use-prefers-reduced-motion";
 import { useTypewriter } from "../../hooks/use-typewriter";
-import { DAVID_EMAIL, DAVID_EMAIL_MAILTO } from "../../lib/contact";
+import { ContactButton } from "../contact-button";
 
 type Message = {
   id: string;
@@ -98,29 +98,10 @@ function stripStreamingAnswerPrefix(value: string): string {
 }
 
 function renderMessageContent(content: string): ReactNode {
-  if (!content.includes(DAVID_EMAIL)) {
-    return content;
-  }
-
-  const parts = content.split(DAVID_EMAIL);
-  const nodes: ReactNode[] = [];
-
-  for (let i = 0; i < parts.length; i += 1) {
-    nodes.push(parts[i]);
-    if (i < parts.length - 1) {
-      nodes.push(
-        <a
-          key={`fallback-email-${i}`}
-          href={DAVID_EMAIL_MAILTO}
-          className="underline decoration-accent underline-offset-2 transition hover:text-accent-hover"
-        >
-          {DAVID_EMAIL}
-        </a>
-      );
-    }
-  }
-
-  return nodes;
+  const parts = content.replace(/(?:contact me at |email me at )?[\w.+-]+@cornell\.edu\b/gi, "email me").split("email me");
+  return parts.flatMap((part, i) => i === 0 ? [part] : [
+    <ContactButton key={i} className="underline decoration-accent underline-offset-2" />, part
+  ]);
 }
 
 async function toHttpStatusError(response: Response, fallbackMessage: string): Promise<HttpStatusError> {
@@ -814,7 +795,7 @@ export function ChatClient({ mode = "page" }: ChatClientProps) {
                         {messageLabel}
                         <div className={messageTone}>
                           <p className="whitespace-pre-wrap text-[0.94rem] leading-7 sm:text-base sm:leading-8">
-                            {renderMessageContent(message.content)}
+                            {isAssistant ? renderMessageContent(message.content) : message.content}
                             {isStreamingMessage ? <span className="ml-1 animate-pulse text-muted">▍</span> : null}
                           </p>
 
@@ -854,14 +835,14 @@ export function ChatClient({ mode = "page" }: ChatClientProps) {
                     </div>
                     {message.kind === "intro" && (
                       <div className="ml-10 mt-1 flex flex-wrap items-center gap-x-5 text-sm sm:ml-12 sm:gap-x-6 sm:pl-4 sm:text-base">
-                        <a href={DAVID_EMAIL_MAILTO}
+                        <ContactButton
                           className="group inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-sm font-semibold text-accent-ink transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                           <span className="underline decoration-accent/40 underline-offset-4 group-hover:decoration-current">Email me</span>
                           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
                             <rect x="2.5" y="5" width="19" height="14" rx="3" />
                             <path d="m3 7 9 6 9-6" />
                           </svg>
-                        </a>
+                        </ContactButton>
                         <VoiceMemo />
                       </div>
                     )}

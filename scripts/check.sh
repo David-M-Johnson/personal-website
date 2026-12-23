@@ -11,5 +11,8 @@ npm ci --no-audit --no-fund
 npm run test:terminal
 python3 scripts/published.py
 npm run build
+grep -q "Send me a voice memo" out/index.html
+grep -q "Your email\|email me" out/index.html
+if grep -qi "mailto:" out/index.html; then echo "Direct email link restored unexpectedly"; exit 1; fi
 python3 scripts/published.py --verify
 printf '%s\n' "$GITHUB_SHA" > out/site-version.txt

@@ -1,5 +1,6 @@
+import { ContactButton } from "./contact-button";
 import Image from "next/image";
-import { DAVID_EMAIL, DAVID_EMAIL_MAILTO, DAVID_LINKEDIN_URL } from "../lib/contact";
+import { DAVID_LINKEDIN_URL } from "../lib/contact";
 
 export function HomeProfileHeader() {
   return (
@@ -38,12 +39,7 @@ export function HomeProfileHeader() {
           aria-label="Profile links"
           className="flex flex-col items-center justify-center gap-y-2.5 border-t border-border/70 pt-4 text-center text-base font-semibold sm:col-span-2 sm:gap-y-3 sm:pt-5 md:text-xl xl:col-span-1 xl:gap-y-4 xl:border-t-0 xl:pt-0"
         >
-          <a
-            href={DAVID_EMAIL_MAILTO}
-            className="text-accent-ink underline decoration-accent/60 underline-offset-[0.3em] transition hover:text-text focus-visible:ring-2 focus-visible:ring-accent/70"
-          >
-            {DAVID_EMAIL}
-          </a>
+          <ContactButton className="text-accent-ink underline decoration-accent/60 underline-offset-[0.3em] transition hover:text-text focus-visible:ring-2 focus-visible:ring-accent/70" />
           <a
             href={DAVID_LINKEDIN_URL}
             target="_blank"
