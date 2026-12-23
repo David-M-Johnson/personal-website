@@ -213,7 +213,7 @@ export const RESUME_CERTIFICATIONS = [
 export const RESUME_PROJECTS: readonly ResumeProject[] = [
   {
     file: "citi-bike-rebalancing.md",
-    note: "Compared bike transfers at three stations across 50,000 simulations per policy and period"
+    note: "Studied how commuting patterns affect bike availability in Manhattan"
   },
   {
     file: "master-stock-return-forecasting.md",

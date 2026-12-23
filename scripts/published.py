@@ -92,5 +92,7 @@ if verify:
         if not (out / (route + ".html")).read_text().startswith("<!DOCTYPE html>"):
             raise ValueError("Invalid route: " + route)
     for path in out.rglob("*"):
+        if path.is_file() and path.suffix.lower() == ".pdf" and path.relative_to(out).as_posix() not in manifest["assets"]:
+            raise ValueError("Unlisted PDF in static export: " + str(path))
         if path.is_file() and (path.suffix.lower() in {".md", ".sqlite3", ".db", ".pem", ".key"} or path.name.startswith(".env")):
             raise ValueError("Unexpected private input in static export")
