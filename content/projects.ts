@@ -106,7 +106,6 @@ Cornell Tech · Deep Learning final project · Fall 2026
   },
   {
     slug: "rag-chatbot-evidence-citation-validation",
-    website: { href: "/#chat", label: "Try the chatbot" },
     title: "Building a RAG Chatbot with Evidence and Citation Validation",
     group: "machine-learning",
     skills: ["Python", "RAG", "Hybrid Search", "LLM Evaluation", "Next.js", "FastAPI"],
