@@ -31,6 +31,7 @@ const PROJECT_ORDER = [
   "rag-chatbot-evidence-citation-validation",
   "redwood-charcuterie-board",
   "mapping-new-york-city",
+  "bookworms",
   "frozen-out-condition-in-magnetic-reconnection",
   "sheared-flow-stabilized-z-pinch",
   "general-dynamics-engineering-management",

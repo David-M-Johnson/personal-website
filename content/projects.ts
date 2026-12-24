@@ -139,6 +139,20 @@ If you notice any inaccuracies, please let me know!
 [Explore the interactive atlas ↗](https://nycmap.davidmcqueston.com/)`
   },
   {
+    slug: "bookworms",
+    title: "Bookworms",
+    group: "engineering",
+    skills: ["Web Design", "JavaScript"],
+    imageSrc: "/images/projects/bookworms.webp",
+    imageAlt: "Five book spines with Marmontel’s green and gold Moral Tales in the middle.",
+    summary: "An interactive bookshelf where you can explore the borrowing histories of writers, scientists, and presidents.",
+    detailNote: `Princeton and others have compiled library records for a lot of famous dead people. I used records from nine libraries, including Ernest Hemingway’s and James Joyce’s library cards from Shakespeare and Company in Paris.
+
+Some of the overlap is pretty interesting. John Jay and Henry David Thoreau, for example, borrowed the same volume of Marmontel’s *Moral Tales*, 43 years apart.
+
+[Explore the bookshelf ↗](https://bookworms.davidmcqueston.com/)`
+  },
+  {
     slug: "sheared-flow-stabilized-z-pinch",
     title: "Sheared-Flow Stabilized Z-Pinch",
     group: "plasma",
