@@ -27,11 +27,7 @@ export const objects: DeskObject[] = [
       "I’ve had the chance to learn under Bruce R. Kusse, Jack D. Hare, and Jeremy Chittenden.",
       "What I value most in research is disciplined iteration: frame the question clearly, test assumptions, and improve the model."
     ],
-    anchors: ["Fall 2023 → present", "Bruce R. Kusse", "Jack D. Hare", "Jeremy Chittenden", "Plasma research"],
-    cta: {
-      href: "/now",
-      label: "See what I’m focused on now"
-    }
+    anchors: ["Fall 2023 → present", "Bruce R. Kusse", "Jack D. Hare", "Jeremy Chittenden", "Plasma research"]
   },
   {
     id: "laptop-terminal",
