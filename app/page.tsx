@@ -5,24 +5,9 @@ import { PageIntro } from "../components/page-intro";
 import { ProjectsGallery } from "../components/projects/projects-gallery";
 import { ResumeTerminalInline } from "../components/resume/resume-terminal-inline";
 import { RESUME_PDF_HREF } from "../components/resume/resume-terminal-data";
-import { projects } from "../content/projects";
+import { PROJECT_PAGE_SKILLS, projects } from "../content/projects";
 import { getNowPageData } from "../lib/now-content";
 import { getProjectImageForSlug } from "../lib/project-images";
-
-const PROJECT_PAGE_SKILLS = [
-  "Python",
-  "PyTorch",
-  "scikit-learn",
-  "NumPy / SciPy",
-  "Machine Learning",
-  "Data Structures & Algorithms",
-  "Optimization",
-  "Numerical Methods",
-  "Statistical Modeling",
-  "Monte Carlo",
-  "Uncertainty Quantification",
-  "HPC",
-];
 
 function ChatSection() {
   return (
