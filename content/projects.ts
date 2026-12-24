@@ -199,14 +199,6 @@ I wrote the analysis to calibrate the timing channels, subtract background event
 [Read the project report (PDF, 4 pages)](/science/pdfs/experimental-measurement-of-the-muon-lifetime.pdf)`
   },
   {
-    slug: "solar-panel-frequency-response",
-    title: "Solar Panel Frequency-Response",
-    group: "experiments",
-    skills: ["Frequency response", "Data acquisition", "Signal analysis"],
-    summary: "Studied the response of a solar panel to the wavelength of incident light.",
-    detailNote: "I examined the effect of light wavelength on solar panel efficiency. Sunlight is broadband—it contains a wide range of wavelengths, and optimizing solar panels for a given light profile could increase energy generation. The most challenging component of this project was defining \"efficiency.\" I accounted for variables like lux meter frequency response and the wavelength-energy relation."
-  },
-  {
     slug: "general-dynamics-engineering-management",
     title: "General Dynamics Engineering Management",
     group: "engineering",
