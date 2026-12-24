@@ -17,12 +17,6 @@ const quickLinks = [
     cta: "Open"
   },
   {
-    title: "Now",
-    href: "/now",
-    excerpt: "What I'm focused on now",
-    cta: "View"
-  },
-  {
     title: "Writing",
     href: "/writing",
     excerpt: "A few article selections",
