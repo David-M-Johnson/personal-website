@@ -38,8 +38,7 @@ const PROJECT_ORDER = [
   "hpc-job-status-monitor",
   "muon-decay-lifetime-measurements",
   "brownian-motion-and-thermal-diffusion",
-  "gamma-ray-spectroscopy",
-  "solar-panel-frequency-response"
+  "gamma-ray-spectroscopy"
 ] as const;
 
 function clampChannel(value: number): number {
@@ -233,8 +232,6 @@ function tileTone(project: ProjectEntry): string {
       return "bg-[#e3dcd8]";
     case "muon-decay-lifetime-measurements":
       return "bg-[#dfe5f0]";
-    case "solar-panel-frequency-response":
-      return "bg-[#e1e5d2]";
     case "general-dynamics-engineering-management":
       return "bg-[#e2dfd9]";
     case "hpc-job-status-monitor":
