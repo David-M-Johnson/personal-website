@@ -1,27 +1,12 @@
 import type { Metadata } from "next";
 import { PageIntro } from "../../components/page-intro";
 import { ProjectsGallery } from "../../components/projects/projects-gallery";
-import { projects } from "../../content/projects";
+import { PROJECT_PAGE_SKILLS, projects } from "../../content/projects";
 import { getProjectImageForSlug } from "../../lib/project-images";
 
 export const metadata: Metadata = {
   title: "Projects - David McQueston Johnson"
 };
-
-const PROJECT_PAGE_SKILLS = [
-  "Python",
-  "PyTorch",
-  "scikit-learn",
-  "NumPy / SciPy",
-  "Machine Learning",
-  "Data Structures & Algorithms",
-  "Optimization",
-  "Numerical Methods",
-  "Statistical Modeling",
-  "Monte Carlo",
-  "Uncertainty Quantification",
-  "HPC",
-];
 
 export default async function ProjectsPage() {
   const items = await Promise.all(
