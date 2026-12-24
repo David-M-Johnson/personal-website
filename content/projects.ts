@@ -26,6 +26,7 @@ export type ProjectEntry = {
   previewSkillCount?: number;
   summary: string;
   detailNote: string;
+  website?: { href: string; label: string };
   imageSrc?: string;
   imageAlt?: string;
   padImage?: boolean;
@@ -105,6 +106,7 @@ Cornell Tech · Deep Learning final project · Fall 2026
   },
   {
     slug: "rag-chatbot-evidence-citation-validation",
+    website: { href: "/#chat", label: "Try the chatbot" },
     title: "Building a RAG Chatbot with Evidence and Citation Validation",
     group: "machine-learning",
     skills: ["Python", "RAG", "Hybrid Search", "LLM Evaluation", "Next.js", "FastAPI"],
@@ -122,6 +124,7 @@ An evaluation harness records answers, abstentions, retrieval scores, and failur
   },
   {
     slug: "mapping-new-york-city",
+    website: { href: "https://nycmap.davidmcqueston.com/", label: "Explore the interactive atlas" },
     title: "Mapping New York City, 1660–2026",
     group: "engineering",
     skills: ["Geospatial Data Analysis"],
@@ -134,12 +137,11 @@ I combined historical maps, some dating back to 1660, with property records, bui
 
 Scroll through the timeline to watch the city develop, click on buildings to learn about their history, or explore the original maps and, from 2000 onward, aerial and satellite imagery.
 
-If you notice any inaccuracies, please let me know!
-
-[Explore the interactive atlas ↗](https://nycmap.davidmcqueston.com/)`
+If you notice any inaccuracies, please let me know!`
   },
   {
     slug: "bookworms",
+    website: { href: "https://bookworms.davidmcqueston.com/", label: "Explore the bookshelf" },
     title: "Bookworms",
     group: "engineering",
     skills: ["Web Design", "JavaScript"],
@@ -148,9 +150,7 @@ If you notice any inaccuracies, please let me know!
     summary: "An interactive bookshelf where you can explore the borrowing histories of writers, scientists, and presidents.",
     detailNote: `Princeton and others have compiled library records for a lot of famous dead people. I used records from nine libraries, including Ernest Hemingway’s and James Joyce’s library cards from Shakespeare and Company in Paris.
 
-Some of the overlap is pretty interesting. John Jay and Henry David Thoreau, for example, borrowed the same volume of Marmontel’s *Moral Tales*, 43 years apart.
-
-[Explore the bookshelf ↗](https://bookworms.davidmcqueston.com/)`
+Some of the overlap is pretty interesting. John Jay and Henry David Thoreau, for example, borrowed the same volume of Marmontel’s *Moral Tales*, 43 years apart.`
   },
   {
     slug: "sheared-flow-stabilized-z-pinch",
