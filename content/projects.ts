@@ -152,7 +152,7 @@ If you notice any inaccuracies, please let me know!
     group: "plasma",
     skills: ["MHD", "Data Analysis", "CLI & SSH"],
     summary: "A study on how magnetic field lines can be frozen out of a plasma.",
-    detailNote: "Magnetic Reconnection—the process where magnetic field lines break and reconnect, changing magnetic topology and converting magnetic energy to kinetic and thermal energy—is a fundamental process responsible for solar flares, auroras, and other astrophysical phenomena. Alongside two other undergrads, Jonathan Lee and Mandy Chen, I helped Dr. Jack Hare simulate and analyze the magnetic reconnection of two exploding wire arrays. We compared results to an experimental campaign done on MAIZE by Dr. Hare and Thomas Varnish. I helped edit the final manuscript, which was submitted to Physics of Plasmas."
+    detailNote: "Magnetic Reconnection—the process where magnetic field lines break and reconnect, changing magnetic topology and converting magnetic energy to kinetic and thermal energy—is a fundamental process responsible for solar flares, auroras, and other astrophysical phenomena. Alongside two other undergrads, Jonathan Lee and Mandy Chen, I helped Dr. Jack Hare simulate and analyze the magnetic reconnection of two exploding wire arrays. We compared results to an experimental campaign done on MAIZE by Dr. Hare and Thomas Varnish. I helped edit the final manuscript, which was published in Physics of Plasmas.\n\n[Read the paper in Physics of Plasmas](https://doi.org/10.1063/5.0343782) · [Free preprint on arXiv](https://arxiv.org/abs/2605.15427)"
   },
   {
     slug: "gas-puff-release-mechanism",
@@ -228,6 +228,6 @@ I wrote the analysis to calibrate the timing channels, subtract background event
     group: "engineering",
     skills: ["Woodworking", "Design", "Shop tools"],
     summary: "I found this piece of Giant Sequoia in the woods, therefore I built a charcuterie board.",
-    detailNote: "In the summer of 2025, as I was teaching tree climbing in the giant sequoias of California, I found this beautiful piece of giant sequoia wood. I used a friend's wood shop (shoutout Jeff!) to make it into a charcuterie board. I used a homemade planer, sanded it down by hand, and finished it with mineral oil and beeswax!"
+    detailNote: "In the summer of 2025, as I was teaching tree climbing in the giant sequoias of California, I found this beautiful piece of giant sequoia wood. It got lost on the way back, but Southwest sent it to my parent's house ... you bet I had some explaining to do.\n\nI used a friend's wood shop (shoutout Jeff!) to make it into a charcuterie board. I used a homemade planer, sanded it down by hand, and finished it with mineral oil and beeswax!"
   }
 ];
