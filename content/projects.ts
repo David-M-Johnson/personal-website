@@ -1,3 +1,15 @@
+export const PROJECT_PAGE_SKILLS = [
+  "Python",
+  "Mathematical Optimization",
+  "Machine Learning",
+  "Statistical Modeling",
+  "Time Series Analysis",
+  "SQL",
+  "Monte Carlo Simulation",
+  "Stochastic Modeling",
+  "High-Performance Computing"
+] as const;
+
 export type ProjectGroupKey = "plasma" | "experiments" | "engineering" | "machine-learning";
 
 export type ProjectGroup = {
