@@ -468,6 +468,20 @@ function ProjectModal({
             <h2 id={`project-title-${project.slug}`} className="mt-2 text-2xl font-semibold leading-tight text-text sm:mt-3 sm:text-3xl md:text-4xl">
               {project.title}
             </h2>
+            {project.website && (
+              <a
+                href={project.website.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2 text-base font-semibold leading-tight text-surface transition-colors hover:bg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                {project.website.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+                <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 13 13 3M4 3h9v9" />
+                </svg>
+              </a>
+            )}
           </div>
           <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-2">
             <TileArt project={project} palette={palette} />
