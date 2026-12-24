@@ -1,12 +1,10 @@
 import { ChatClient } from "../components/chat/chat-client";
 import { HomeProfileHeader } from "../components/home-profile-header";
-import { NowStatusBoard } from "../components/now/now-status-board";
 import { PageIntro } from "../components/page-intro";
 import { ProjectsGallery } from "../components/projects/projects-gallery";
 import { ResumeTerminalInline } from "../components/resume/resume-terminal-inline";
 import { RESUME_PDF_HREF } from "../components/resume/resume-terminal-data";
 import { PROJECT_PAGE_SKILLS, projects } from "../content/projects";
-import { getNowPageData } from "../lib/now-content";
 import { getProjectImageForSlug } from "../lib/project-images";
 
 function ChatSection() {
@@ -18,15 +16,12 @@ function ChatSection() {
 }
 
 export default async function HomePage() {
-  const [projectItems, nowData] = await Promise.all([
-    Promise.all(
-      projects.map(async (project) => {
-        const image = await getProjectImageForSlug(project.slug);
-        return { ...project, imageSrc: image?.src ?? project.imageSrc };
-      })
-    ),
-    getNowPageData()
-  ]);
+  const projectItems = await Promise.all(
+    projects.map(async (project) => {
+      const image = await getProjectImageForSlug(project.slug);
+      return { ...project, imageSrc: image?.src ?? project.imageSrc };
+    })
+  );
 
   return (
     <div className="home-scroll-page w-full">
@@ -73,10 +68,6 @@ export default async function HomePage() {
               <ResumeTerminalInline autoFocus={false} />
             </div>
           </section>
-        </section>
-
-        <section id="now" className="scroll-mt-8 md:scroll-mt-10">
-          <NowStatusBoard data={nowData} />
         </section>
       </div>
     </div>
