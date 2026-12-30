@@ -668,7 +668,7 @@ export function ProjectsGallery({ items = projects }: ProjectGalleryProps) {
           <PageIntro
             title={<h2 id={`${id}-heading`} className="text-balance">{title}</h2>}
             align="center"
-            className="mb-6 md:mb-10"
+            className="mb-6 md:mb-8 [&_.page-intro-extra]:mt-2"
           >
             {sections[1 - index].entries.length > 0 && (
               <a href={jump} className="inline-flex min-h-11 items-center gap-2 font-semibold text-accent-ink underline-offset-4 hover:underline">
