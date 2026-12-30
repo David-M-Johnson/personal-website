@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { PageIntro } from "../../components/page-intro";
 import { ProjectsGallery } from "../../components/projects/projects-gallery";
-import { PROJECT_PAGE_SKILLS, projects } from "../../content/projects";
+import { projects } from "../../content/projects";
 import { getProjectImageForSlug } from "../../lib/project-images";
 
 export const metadata: Metadata = {
@@ -21,21 +20,6 @@ export default async function ProjectsPage() {
 
   return (
     <section className="page-shell mx-auto w-full max-w-[90rem] px-4 py-5 md:px-8 md:py-8">
-      <PageIntro title="Projects" align="center" className="mb-8 md:mb-10">
-        <div className="mt-5">
-          <ul className="mx-auto hidden max-w-3xl flex-wrap justify-center gap-1.5 sm:flex md:gap-2">
-            {PROJECT_PAGE_SKILLS.map((skill) => (
-              <li
-                key={skill}
-                className="project-overview-skill-chip project-skill-chip rounded-full border px-3 py-1.5 font-semibold uppercase"
-              >
-                {skill}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </PageIntro>
-
       <ProjectsGallery items={items} />
     </section>
   );
