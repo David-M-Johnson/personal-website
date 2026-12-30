@@ -4,7 +4,7 @@ import { PageIntro } from "../components/page-intro";
 import { ProjectsGallery } from "../components/projects/projects-gallery";
 import { ResumeTerminalInline } from "../components/resume/resume-terminal-inline";
 import { RESUME_PDF_HREF } from "../components/resume/resume-terminal-data";
-import { PROJECT_PAGE_SKILLS, projects } from "../content/projects";
+import { projects } from "../content/projects";
 import { getProjectImageForSlug } from "../lib/project-images";
 
 function ChatSection() {
@@ -34,20 +34,6 @@ export default async function HomePage() {
 
         <section id="projects" className="scroll-mt-8 md:scroll-mt-10">
           <section className="page-shell mx-auto w-full px-3 sm:px-5 md:px-8">
-            <PageIntro title="Projects" align="center" className="home-section-intro">
-              <div>
-                <ul className="mx-auto hidden max-w-3xl flex-wrap justify-center gap-1.5 sm:flex md:gap-2">
-                  {PROJECT_PAGE_SKILLS.map((skill) => (
-                    <li
-                      key={skill}
-                      className="project-overview-skill-chip project-skill-chip rounded-full border px-3 py-1.5 font-semibold uppercase"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </PageIntro>
             <ProjectsGallery items={projectItems} />
           </section>
         </section>
