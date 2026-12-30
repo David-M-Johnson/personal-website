@@ -33,6 +33,10 @@ export function HomeProfileHeader() {
             Physics <span aria-hidden="true" className="px-1 text-accent-ink">·</span> Applied ML{" "}
             <span aria-hidden="true" className="px-1 text-accent-ink">·</span> Optimization
           </p>
+          <p className="text-base leading-7 text-muted md:text-xl md:leading-8">
+            Energy <span aria-hidden="true" className="px-1 text-accent-ink">·</span> Finance{" "}
+            <span aria-hidden="true" className="px-1 text-accent-ink">·</span> Logistics
+          </p>
         </div>
 
         <nav
