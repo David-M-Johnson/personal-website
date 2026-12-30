@@ -1,11 +1,12 @@
 "use client";
 
+import { PageIntro } from "../page-intro";
 import { HomeLink } from "../home-link";
 import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
-import { useEffect, useRef, useState } from "react";
-import { ProjectEntry, getProjectGroupTitle, projects } from "../../content/projects";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { PROJECT_PAGE_SKILLS, ProjectEntry, getProjectGroupTitle, projects } from "../../content/projects";
 
 type ProjectGalleryProps = {
   items?: ProjectEntry[];
@@ -28,10 +29,6 @@ const PROJECT_MARKDOWN_CLASS =
 const PROJECT_ORDER = [
   "derisking-a-fusion-power-plant-design",
   "master-stock-return-forecasting",
-  "rag-chatbot-evidence-citation-validation",
-  "redwood-charcuterie-board",
-  "mapping-new-york-city",
-  "bookworms",
   "frozen-out-condition-in-magnetic-reconnection",
   "sheared-flow-stabilized-z-pinch",
   "general-dynamics-engineering-management",
@@ -40,6 +37,13 @@ const PROJECT_ORDER = [
   "muon-decay-lifetime-measurements",
   "brownian-motion-and-thermal-diffusion",
   "gamma-ray-spectroscopy"
+] as const;
+
+const UNSERIOUS_ORDER = [
+  "bookworms",
+  "mapping-new-york-city",
+  "redwood-charcuterie-board",
+  "rag-chatbot-evidence-citation-validation"
 ] as const;
 
 function clampChannel(value: number): number {
@@ -215,7 +219,7 @@ async function extractProjectPalette(src: string): Promise<ProjectPalette | null
 }
 
 function orderedProjects(items: ProjectEntry[]): ProjectEntry[] {
-  const order = new Map<string, number>(PROJECT_ORDER.map((slug, index) => [slug, index]));
+  const order = new Map<string, number>([...PROJECT_ORDER, ...UNSERIOUS_ORDER].map((slug, index) => [slug, index]));
   return [...items].sort((left, right) => (order.get(left.slug) ?? 999) - (order.get(right.slug) ?? 999));
 }
 
@@ -509,41 +513,12 @@ function ProjectModal({
   );
 }
 
-export function ProjectsGallery({ items = projects }: ProjectGalleryProps) {
-  const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null);
-  const [palettes, setPalettes] = useState<Record<string, ProjectPalette>>({});
-  const sortedItems = orderedProjects(items);
+function ProjectGrid({ items, openProject, palettes }: {
+  items: ProjectEntry[];
+  openProject: (project: ProjectEntry) => void;
+  palettes: Record<string, ProjectPalette>;
+}) {
   const galleryRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const syncProject = () => {
-      const slug = new URLSearchParams(window.location.search).get("project");
-      setActiveProject(items.find(item => item.slug === slug) ?? null);
-    };
-    syncProject();
-    window.addEventListener("popstate", syncProject);
-    return () => window.removeEventListener("popstate", syncProject);
-  }, [items]);
-
-  function openProject(project: ProjectEntry) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("project", project.slug);
-    url.hash = "";
-    window.history.pushState({ openedProject: project.slug }, "", url);
-    setActiveProject(project);
-  }
-
-  function closeProject() {
-    if (activeProject && window.history.state?.openedProject === activeProject.slug) {
-      window.history.back();
-      return;
-    }
-    // Direct links have no gallery entry to go back to.
-    const url = new URL(window.location.href);
-    url.searchParams.delete("project");
-    window.history.replaceState(null, "", url);
-    setActiveProject(null);
-  }
 
   useEffect(() => {
     const gallery = galleryRef.current;
@@ -596,6 +571,70 @@ export function ProjectsGallery({ items = projects }: ProjectGalleryProps) {
     return () => observer.disconnect();
   }, [items]);
 
+  return (
+    <div
+      ref={galleryRef}
+      className="mx-auto grid items-start gap-6"
+      style={{
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr))"
+      }}
+    >
+      {items.map((project) => (
+        <div id={`project-card-${project.slug}`} key={project.slug} className="min-w-0">
+          <ProjectCard project={project} onOpen={openProject} palette={palettes[project.slug]} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ProjectsGallery({ items = projects }: ProjectGalleryProps) {
+  const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null);
+  const [palettes, setPalettes] = useState<Record<string, ProjectPalette>>({});
+  const sections = useMemo(() => {
+    const sorted = orderedProjects(items);
+    const unserious = new Set<string>(UNSERIOUS_ORDER);
+    return [
+      { id: "serious-projects", title: "Serious Projects", entries: sorted.filter(p => !unserious.has(p.slug)),
+        jump: "#unserious-projects", jumpLabel: "Skip to Unserious Projects" },
+      { id: "unserious-projects", title: "Unserious Projects", entries: sorted.filter(p => unserious.has(p.slug)),
+        jump: "#serious-projects", jumpLabel: "Back to Serious Projects" }
+    ];
+  }, [items]);
+
+  useEffect(() => {
+    const syncProject = () => {
+      const slug = new URLSearchParams(window.location.search).get("project");
+      setActiveProject(items.find(item => item.slug === slug) ?? null);
+    };
+    syncProject();
+    window.addEventListener("popstate", syncProject);
+    return () => window.removeEventListener("popstate", syncProject);
+  }, [items]);
+
+  function openProject(project: ProjectEntry) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("project", project.slug);
+    url.hash = "";
+    window.history.pushState({ openedProject: project.slug }, "", url);
+    setActiveProject(project);
+  }
+
+  function closeProject() {
+    if (activeProject && window.history.state?.openedProject === activeProject.slug) {
+      window.history.back();
+      return;
+    }
+    // Direct links have no gallery entry to go back to.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("project");
+    window.history.replaceState(null, "", url);
+    setActiveProject(null);
+    if (activeProject) {
+      document.getElementById(`project-card-${activeProject.slug}`)?.scrollIntoView({ block: "center" });
+    }
+  }
+
   useEffect(() => {
     let cancelled = false;
 
@@ -624,19 +663,31 @@ export function ProjectsGallery({ items = projects }: ProjectGalleryProps) {
 
   return (
     <>
-      <div
-        ref={galleryRef}
-        className="mx-auto grid items-start gap-6"
-        style={{
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr))"
-        }}
-      >
-        {sortedItems.map((project) => (
-          <div key={project.slug} className="min-w-0">
-            <ProjectCard project={project} onOpen={openProject} palette={palettes[project.slug]} />
-          </div>
-        ))}
-      </div>
+      {sections.map(({ id, title, entries, jump, jumpLabel }, index) => entries.length > 0 && (
+        <section key={id} id={id} aria-labelledby={`${id}-heading`} className={index === 0 ? "scroll-mt-8" : "mt-12 scroll-mt-8"}>
+          <PageIntro
+            title={<h2 id={`${id}-heading`} className="text-balance">{title}</h2>}
+            align="center"
+            className="mb-6 md:mb-10"
+          >
+            {sections[1 - index].entries.length > 0 && (
+              <a href={jump} className="inline-flex min-h-11 items-center gap-2 font-semibold text-accent-ink underline-offset-4 hover:underline">
+                {jumpLabel} <span aria-hidden="true">{index === 0 ? "↓" : "↑"}</span>
+              </a>
+            )}
+            {index === 0 && (
+              <ul className="mx-auto mt-4 hidden max-w-3xl flex-wrap justify-center gap-1.5 sm:flex md:gap-2">
+                {PROJECT_PAGE_SKILLS.map((skill) => (
+                  <li key={skill} className="project-overview-skill-chip project-skill-chip rounded-full border px-3 py-1.5 font-semibold uppercase">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </PageIntro>
+          <ProjectGrid items={entries} openProject={openProject} palettes={palettes} />
+        </section>
+      ))}
 
       <ProjectModal
         project={activeProject}
